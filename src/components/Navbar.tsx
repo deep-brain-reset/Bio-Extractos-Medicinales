@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Menu, X, Shield, Search, UserCheck, Lock, FileText, HelpCircle, HeartHandshake, Award } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApplication } from '../context/ApplicationContext';
@@ -10,17 +10,8 @@ interface NavbarProps {
 }
 
 export default function Navbar({ onOpenTrackingModal, onOpenApplicationModal }: NavbarProps) {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { activeView, setActiveView, isAdminAuthenticated } = useApplication();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const navLinks = [
     { name: 'Inicio', href: '#inicio', view: 'home' as const },
@@ -36,16 +27,17 @@ export default function Navbar({ onOpenTrackingModal, onOpenApplicationModal }: 
   const handleNavClick = (href: string, viewName: any) => {
     setActiveView(viewName);
     setIsMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    const scroll = () => {
+      const element = document.querySelector(href);
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      element?.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth' });
+    };
+    if (activeView === 'admin') requestAnimationFrame(scroll);
+    else scroll();
   };
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-black/95 backdrop-blur-md border-b border-emerald-900/40 py-3 shadow-2xl' : 'bg-gradient-to-b from-black/90 via-black/70 to-transparent py-4'
-    }`}>
+    <nav className="sticky top-0 z-50 border-b border-emerald-900/40 bg-slate-950/95 py-3 shadow-xl backdrop-blur-md">
       {/* Top Banner Disclaimer */}
       <div className="bg-emerald-950/80 border-b border-emerald-800/30 text-emerald-300/90 text-xs py-1 px-4 text-center hidden lg:block">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -162,7 +154,7 @@ export default function Navbar({ onOpenTrackingModal, onOpenApplicationModal }: 
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="xl:hidden bg-black/98 backdrop-blur-xl border-b border-emerald-900/40 overflow-hidden"
+            className="absolute inset-x-0 top-full xl:hidden bg-black/98 backdrop-blur-xl border-b border-emerald-900/40 max-h-[75svh] overflow-y-auto"
           >
             <div className="px-4 pt-3 pb-6 space-y-2">
               <div className="p-3 bg-emerald-950/60 rounded-xl border border-emerald-800/40 text-xs text-emerald-200/90 mb-3 flex items-start gap-2">

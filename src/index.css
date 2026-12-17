@@ -15,3 +15,56 @@ body {
 .explanation-card > summary { list-style: none; }
 .explanation-card > summary::-webkit-details-marker { display: none; }
 .explanation-card[open] > summary .explanation-chevron { transform: rotate(180deg); }
+
+/* The opening clip is its own screen, not a background behind the copy. */
+html { scroll-padding-top: 7rem; }
+
+.opening-video {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  isolation: isolate;
+  overflow: hidden;
+  background: #080e0c;
+}
+
+.opening-video-media {
+  display: block;
+  width: 100%;
+  height: 100svh;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (orientation: portrait) {
+  /* The source is landscape. Keep the full emblem on narrow screens. */
+  .opening-video-media { height: min(58svh, 118vw); }
+}
+
+.opening-video-controls {
+  position: absolute;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: flex;
+  gap: .5rem;
+}
+
+.opening-video-control {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 100%;
+  border: 1px solid rgb(255 255 255 / .32);
+  background: rgb(0 0 0 / .64);
+  color: white;
+}
+
+.opening-video-control:hover { background: #123329; }
+.opening-video-control:focus-visible,
+.explanation-card > summary:focus-visible {
+  outline: 2px solid #6ee7b7;
+  outline-offset: -3px;
+}

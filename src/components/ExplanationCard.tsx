@@ -14,7 +14,7 @@ export default function ExplanationCard({
   title, brief, icon, children, className = '', heading: Heading = 'h3',
 }: Props) {
   return (
-    <details className={`explanation-card self-start min-w-0 rounded-2xl border border-emerald-900/50 bg-slate-900/80 shadow-sm hover:border-emerald-600/60 ${className}`}>
+    <details name="bioextractos-detalle" className={`explanation-card self-start min-w-0 rounded-2xl border border-emerald-900/50 bg-slate-900/80 shadow-sm hover:border-emerald-600/60 ${className}`}>
       <summary className="cursor-pointer rounded-2xl p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 sm:p-5">
         <Heading className="flex items-start gap-3 text-sm leading-snug">
           {icon && <span aria-hidden="true" className="mt-0.5 shrink-0 text-emerald-400">{icon}</span>}

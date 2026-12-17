@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ApplicationProvider, useApplication } from './context/ApplicationContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import OpeningVideo from './components/OpeningVideo';
 import OurCommitment from './components/OurCommitment';
 import AboutAssociation from './components/AboutAssociation';
 import AdmissionProcess from './components/AdmissionProcess';
@@ -26,6 +27,15 @@ function MainAppContent() {
   const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
   const [isTermsModalOpen, setIsTermsModalOpen] = useState(false);
 
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if (hash) document.getElementById(hash)?.scrollIntoView();
+  }, []);
+
+  useEffect(() => {
+    if (activeView === 'admin') window.scrollTo(0, 0);
+  }, [activeView]);
+
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -35,7 +45,9 @@ function MainAppContent() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-white selection:bg-emerald-500 selection:text-black">
-      {/* Top Fixed Header */}
+      {activeView !== 'admin' && <OpeningVideo />}
+
+      {/* Navigation begins after the opening clip. */}
       <Navbar 
         onOpenTrackingModal={() => setIsTrackingModalOpen(true)}
         onOpenApplicationModal={() => setIsApplicationModalOpen(true)}
