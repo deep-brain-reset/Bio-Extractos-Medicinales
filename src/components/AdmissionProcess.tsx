@@ -1,3 +1,4 @@
+import ExplanationCard from './ExplanationCard';
 import React from 'react';
 import { UserPlus, FileSearch, CheckCircle, CreditCard, ArrowRight, ShieldCheck, AlertCircle } from 'lucide-react';
 import { ORGANIZATION_CONFIG } from '../config/organization';
@@ -13,6 +14,7 @@ export default function AdmissionProcess({ onOpenApplicationModal, onOpenTrackin
       num: "01",
       icon: UserPlus,
       title: "Solicitud Digital de Adhesión",
+      brief: "Completá el formulario y adjuntá la documentación.",
       desc: "Completás el formulario digital declarando tus datos personales, domicilio en Argentina, adjuntando foto de tu DNI e indicación médica de un profesional matriculado.",
       details: ["Declaración jurada de datos", "Carga segura de DNI e indicación médica", "Generación de código de seguimiento único"]
     },
@@ -20,6 +22,7 @@ export default function AdmissionProcess({ onOpenApplicationModal, onOpenTrackin
       num: "02",
       icon: FileSearch,
       title: "Evaluación Directiva y Médica",
+      brief: "Revisamos la documentación y los requisitos.",
       desc: "La Comisión Directiva y el equipo asesor revisan la documentación presentada para verificar el cumplimiento de los criterios de admisión y la normativa de salud vigente.",
       details: ["Verificación de indicación médica", "Validación de estatus REPROCANN", "Criterios asociativos de la Ley 27.350"]
     },
@@ -27,6 +30,7 @@ export default function AdmissionProcess({ onOpenApplicationModal, onOpenTrackin
       num: "03",
       icon: CheckCircle,
       title: "Dictamen y Notificación Oficial",
+      brief: "Recibí la resolución por correo.",
       desc: "Una vez tratada tu solicitud en acta de la Comisión Directiva, recibirás la resolución formal por correo electrónico y mediante el sistema de consulta web.",
       details: ["Notificación formal por correo", "Alta en el libro de socios adherentes", "Disposición de credencial asociativa"]
     },
@@ -34,6 +38,7 @@ export default function AdmissionProcess({ onOpenApplicationModal, onOpenTrackin
       num: "04",
       icon: CreditCard,
       title: "Habilitación de Cuota Social",
+      brief: "El pago se habilita solo si te aprueban.",
       desc: "ÚNICAMENTE una vez aprobada la adhesión, el sistema habilitará el enlace seguro para el abono de la cuota social mensual de sostenimiento asociativo.",
       details: ["Pago habilitado SÓLO tras aprobación", "Cobro digital transparente (Mercado Pago / Transferencia)", "Sin vinculación con gramos ni compra de productos"]
     }
@@ -52,55 +57,26 @@ export default function AdmissionProcess({ onOpenApplicationModal, onOpenTrackin
             ¿Cómo funciona la admisión de socios adherentes?
           </h2>
           <p className="text-gray-400 mt-2 text-sm sm:text-base">
-            Un trámite 100% digital, transparente y seguro. Seguimiento en tiempo real con resguardo estricto de tu privacidad.
+            Solicitá la adhesión y consultá el estado en línea.
           </p>
         </div>
 
         {/* Steps Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-          {steps.map((step, idx) => {
-            const Icon = step.icon;
-            return (
-              <div 
-                key={idx}
-                className="bg-slate-900/90 border border-emerald-900/40 rounded-3xl p-6 relative flex flex-col justify-between hover:border-emerald-500/50 transition-all shadow-xl"
+          {steps.map(({ num, icon: Icon, title, brief, desc, details }) => (
+            <React.Fragment key={num}>
+              <ExplanationCard
+                title={`${num} · ${title}`}
+                brief={brief}
+                icon={<Icon className="h-5 w-5" />}
               >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="text-3xl font-extrabold text-emerald-400 font-mono">
-                      {step.num}
-                    </span>
-                    <div className="w-12 h-12 rounded-2xl bg-emerald-950 border border-emerald-800/60 flex items-center justify-center text-emerald-400">
-                      <Icon className="w-6 h-6" />
-                    </div>
-                  </div>
-
-                  <h3 className="text-lg font-bold text-white mb-2 leading-tight">
-                    {step.title}
-                  </h3>
-
-                  <p className="text-xs text-gray-300 leading-relaxed mb-4">
-                    {step.desc}
-                  </p>
-
-                  <ul className="space-y-1.5 pt-3 border-t border-white/10">
-                    {step.details.map((item, i) => (
-                      <li key={i} className="text-[11px] text-gray-400 flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {idx === 3 && (
-                  <div className="mt-4 p-2.5 bg-emerald-950/90 border border-emerald-600/40 rounded-xl text-[10px] text-emerald-200 font-semibold text-center">
-                    🔒 Cobro habilitado SÓLO tras aprobación
-                  </div>
-                )}
-              </div>
-            );
-          })}
+                <p>{desc}</p>
+                <ul className="mt-3 list-disc space-y-1 pl-4">
+                  {details.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </ExplanationCard>
+            </React.Fragment>
+          ))}
         </div>
 
         {/* Bottom Callouts */}

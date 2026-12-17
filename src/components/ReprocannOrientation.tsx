@@ -1,3 +1,4 @@
+import ExplanationCard from './ExplanationCard';
 import React from 'react';
 import { 
   ShieldCheck, 
@@ -77,98 +78,32 @@ export default function ReprocannOrientation() {
             Orientación para el trámite oficial REPROCANN
           </h2>
           <p className="text-gray-300 mt-3 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-            Información objetiva, clara y prudente sobre el marco regulatorio del Registro del Programa de Cannabis (REPROCANN) del Ministerio de Salud de la Nación Argentina.
+            Qué es el registro oficial, qué necesitás y por dónde empezar.
           </p>
         </div>
 
         {/* Informative Explanation Cards - Simple Language */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
           
-          <div className="bg-slate-900/90 border border-emerald-900/50 rounded-2xl p-6 shadow-lg hover:border-emerald-700/60 transition-all flex flex-col justify-between">
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-emerald-950 border border-emerald-800 flex items-center justify-center text-emerald-400 mb-4">
-                <Building2 className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-white mb-2">
-                ¿Qué es el REPROCANN?
-              </h3>
-              <p className="text-xs text-gray-300 leading-relaxed">
-                REPROCANN es el <strong className="text-white">Registro del Programa de Cannabis</strong> creado en el ámbito del Ministerio de Salud de la Nación para autorizar el cultivo y tratamiento con fines medicinales, terapéuticos y de investigación conforme a la Ley Nacional N° 27.350 y su Decreto Reglamentario 883/2020.
-              </p>
-            </div>
-            <div className="mt-4 pt-3 border-t border-white/5 text-[11px] text-emerald-400 font-medium">
-              Programa Oficial de Salud de la Nación
-            </div>
-          </div>
+          <ExplanationCard title="¿Qué es el REPROCANN?" brief="El registro oficial del Ministerio de Salud." icon={<Building2 className="h-5 w-5" />}>
+            <p>REPROCANN es el <strong className="text-white">Registro del Programa de Cannabis</strong> creado en el ámbito del Ministerio de Salud de la Nación para autorizar el cultivo y tratamiento con fines medicinales, terapéuticos y de investigación conforme a la Ley Nacional N° 27.350 y su Decreto Reglamentario 883/2020.</p>
+          </ExplanationCard>
 
-          <div className="bg-slate-900/90 border border-emerald-900/50 rounded-2xl p-6 shadow-lg hover:border-emerald-700/60 transition-all flex flex-col justify-between">
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-emerald-950 border border-emerald-800 flex items-center justify-center text-emerald-400 mb-4">
-                <UserCheck className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-white mb-2">
-                Validación de Identidad Digital
-              </h3>
-              <p className="text-xs text-gray-300 leading-relaxed">
-                La inscripción oficial en el programa gubernamental requiere de manera indispensable la <strong className="text-white">validación de identidad a través de la plataforma digital Mi Argentina</strong> (nivel de seguridad validado), garantizando la titularidad del trámite sanitario ante la autoridad competente.
-              </p>
-            </div>
-            <div className="mt-4 pt-3 border-t border-white/5 text-[11px] text-emerald-400 font-medium">
-              Autenticación Oficial en Mi Argentina
-            </div>
-          </div>
+          <ExplanationCard title="Validación de Identidad Digital" brief="Verificá tu identidad en Mi Argentina." icon={<UserCheck className="h-5 w-5" />}>
+            <p>La inscripción oficial en el programa gubernamental requiere de manera indispensable la <strong className="text-white">validación de identidad a través de la plataforma digital Mi Argentina</strong> (nivel de seguridad validado), garantizando la titularidad del trámite sanitario ante la autoridad competente.</p>
+          </ExplanationCard>
 
-          <div className="bg-slate-900/90 border border-emerald-900/50 rounded-2xl p-6 shadow-lg hover:border-emerald-700/60 transition-all flex flex-col justify-between">
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-emerald-950 border border-emerald-800 flex items-center justify-center text-emerald-400 mb-4">
-                <Stethoscope className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-white mb-2">
-                Requisitos Clínicos y Sanitarios
-              </h3>
-              <p className="text-xs text-gray-300 leading-relaxed">
-                El trámite oficial requiere contar obligatoriamente con <strong className="text-white">indicación médica</strong> de un profesional de la salud matriculado, el respectivo <strong className="text-white">consentimiento informado</strong> firmado y el estricto cumplimiento de las exigencias que determine la autoridad competente.
-              </p>
-            </div>
-            <div className="mt-4 pt-3 border-t border-white/5 text-[11px] text-emerald-400 font-medium">
-              Prescripción Médica Matriculada
-            </div>
-          </div>
+          <ExplanationCard title="Requisitos Clínicos y Sanitarios" brief="Indicación médica y consentimiento informado." icon={<Stethoscope className="h-5 w-5" />}>
+            <p>El trámite oficial requiere contar obligatoriamente con <strong className="text-white">indicación médica</strong> de un profesional de la salud matriculado, el respectivo <strong className="text-white">consentimiento informado</strong> firmado y el estricto cumplimiento de las exigencias que determine la autoridad competente.</p>
+          </ExplanationCard>
 
-          <div className="bg-slate-900/90 border border-emerald-900/50 rounded-2xl p-6 shadow-lg hover:border-emerald-700/60 transition-all flex flex-col justify-between">
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-emerald-950 border border-emerald-800 flex items-center justify-center text-emerald-400 mb-4">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-white mb-2">
-                Alcance Institucional de la Asociación
-              </h3>
-              <p className="text-xs text-gray-300 leading-relaxed">
-                {ORGANIZATION_CONFIG.name} brinda <strong className="text-white">orientación administrativa dentro de sus facultades</strong> asociativas. No podemos garantizar la aprobación del trámite ni reemplazar al profesional de la salud ni a la autoridad de aplicación del Ministerio de Salud.
-              </p>
-            </div>
-            <div className="mt-4 pt-3 border-t border-white/5 text-[11px] text-emerald-400 font-medium">
-              Asistencia Técnica y Acompañamiento
-            </div>
-          </div>
+          <ExplanationCard title="Alcance Institucional de la Asociación" brief="La asociación orienta; no aprueba el trámite." icon={<ShieldCheck className="h-5 w-5" />}>
+            <p>{ORGANIZATION_CONFIG.name} brinda <strong className="text-white">orientación administrativa dentro de sus facultades</strong> asociativas. No podemos garantizar la aprobación del trámite ni reemplazar al profesional de la salud ni a la autoridad de aplicación del Ministerio de Salud.</p>
+          </ExplanationCard>
 
-          <div className="bg-slate-900/90 border border-emerald-900/50 rounded-2xl p-6 shadow-lg hover:border-emerald-700/60 transition-all flex flex-col justify-between md:col-span-2 lg:col-span-2">
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-emerald-950 border border-emerald-800 flex items-center justify-center text-emerald-400 mb-4">
-                <FileText className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-white mb-2">
-                Vinculación con Personas Jurídicas Autorizadas
-              </h3>
-              <p className="text-xs text-gray-300 leading-relaxed">
-                Una persona registrada o en proceso de registro puede <strong className="text-white">vincularse, cuando corresponda y conforme a la normativa legal vigente</strong>, con una persona jurídica permitida (organización civil autorizada) para la representación asociativa del cultivo o abastecimiento terapéutico en los términos del marco legal argentino (Ley 27.350 y Ley Chubut 790/24).
-              </p>
-            </div>
-            <div className="mt-4 pt-3 border-t border-white/5 text-[11px] text-emerald-400 font-medium flex items-center justify-between">
-              <span>Marco Jurídico Ley Nacional N° 27.350 • Ley Provincial N° 790/24</span>
-              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-            </div>
-          </div>
+          <ExplanationCard title="Vinculación con Personas Jurídicas Autorizadas" brief="Solo cuando corresponda según la normativa." icon={<FileText className="h-5 w-5" />}>
+            <p>Una persona registrada o en proceso de registro puede <strong className="text-white">vincularse, cuando corresponda y conforme a la normativa legal vigente</strong>, con una persona jurídica permitida (organización civil autorizada) para la representación asociativa del cultivo o abastecimiento terapéutico en los términos del marco legal argentino (Ley 27.350 y Ley Chubut 790/24).</p>
+          </ExplanationCard>
 
         </div>
 
@@ -222,40 +157,17 @@ export default function ReprocannOrientation() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {processSteps.map((step) => {
-              const IconComp = step.icon;
-              return (
-                <div 
-                  key={step.stepNumber}
-                  className="bg-slate-900 border border-emerald-900/40 hover:border-emerald-600/60 rounded-2xl p-6 relative flex flex-col justify-between transition-all group"
+            {processSteps.map(({ stepNumber, title, description, icon: Icon }) => (
+              <React.Fragment key={stepNumber}>
+                <ExplanationCard
+                  heading="h4"
+                  title={`${stepNumber} · ${title}`}
+                  icon={<Icon className="h-5 w-5" />}
                 >
-                  <div>
-                    {/* Step Number Badge */}
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="text-xs font-black text-emerald-400 bg-emerald-950 border border-emerald-800/80 px-3 py-1 rounded-xl">
-                        PASO {step.stepNumber}
-                      </span>
-                      <div className="w-8 h-8 rounded-lg bg-slate-950 border border-emerald-900/60 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
-                        <IconComp className="w-4 h-4" />
-                      </div>
-                    </div>
-
-                    <h4 className="text-sm font-bold text-white mb-2 leading-snug">
-                      {step.title}
-                    </h4>
-
-                    <p className="text-xs text-gray-300 leading-relaxed">
-                      {step.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 pt-3 border-t border-white/5 flex items-center justify-between text-[11px] text-gray-500">
-                    <span>Circuito Oficial</span>
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                  </div>
-                </div>
-              );
-            })}
+                  <p>{description}</p>
+                </ExplanationCard>
+              </React.Fragment>
+            ))}
           </div>
         </div>
 
@@ -269,9 +181,11 @@ export default function ReprocannOrientation() {
             Ingreso al Portal Oficial Gubernamental
           </h3>
 
-          <p className="text-xs sm:text-sm text-gray-300 max-w-xl mx-auto mb-6 leading-relaxed">
-            Podés acceder directamente al portal oficial del Ministerio de Salud de la Nación para iniciar sesión con tu cuenta de Mi Argentina, consultar el estado de tu trámite o validar la vigencia de tu registro.
-          </p>
+          <div className="mx-auto mb-6 max-w-xl text-left">
+            <ExplanationCard heading="h4" title="Qué podés hacer en el portal" brief="Iniciar o consultar tu trámite con Mi Argentina.">
+              <p>Podés acceder directamente al portal oficial del Ministerio de Salud de la Nación para iniciar sesión con tu cuenta de Mi Argentina, consultar el estado de tu trámite o validar la vigencia de tu registro.</p>
+            </ExplanationCard>
+          </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a 

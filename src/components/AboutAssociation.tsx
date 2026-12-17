@@ -1,3 +1,4 @@
+import ExplanationCard from './ExplanationCard';
 import React from 'react';
 import { Shield, Building2, MapPin, Award, CheckCircle2, Lock, FileText, AlertCircle } from 'lucide-react';
 import { ORGANIZATION_CONFIG } from '../config/organization';
@@ -24,17 +25,13 @@ export default function AboutAssociation() {
                   Comodoro Rivadavia • Chubut
                 </span>
                 <p className="text-xs text-gray-300">
-                  Desarrollo de proyectos asociativos orientados a la salud, la investigación científica y la estandarización fitoterapéutica.
+                  Salud e investigación en Chubut.
                 </p>
               </div>
             </div>
 
             {/* Config Central - Legal Placeholders Card */}
-            <div className="bg-slate-950/80 border border-emerald-900/40 rounded-2xl p-5 text-xs text-gray-300 space-y-2.5">
-              <div className="flex items-center gap-2 font-bold text-emerald-400 text-sm pb-2 border-b border-white/10">
-                <Building2 className="w-4 h-4" />
-                Datos de Registro Institucional
-              </div>
+            <ExplanationCard title="Datos institucionales" brief="CUIT, matrícula y domicilio legal." icon={<Building2 className="h-5 w-5" />}>
               <div className="flex justify-between py-1 border-b border-white/5">
                 <span className="text-gray-400">Entidad:</span>
                 <span className="font-semibold text-white">{ORGANIZATION_CONFIG.name}</span>
@@ -55,7 +52,7 @@ export default function AboutAssociation() {
                 <span className="text-gray-400">Domicilio Legal:</span>
                 <span className="text-right text-gray-200">{ORGANIZATION_CONFIG.domicilioLegal}</span>
               </div>
-            </div>
+            </ExplanationCard>
           </div>
 
           {/* Column 2: Text & Institutional Governance */}
@@ -69,47 +66,33 @@ export default function AboutAssociation() {
               </h2>
             </div>
 
-            <p className="text-gray-300 leading-relaxed text-base">
+            <ExplanationCard title="Qué hace la asociación" brief="Acompañamiento a pacientes en Chubut, sin fines de lucro.">
+              <p>
               La <strong className="text-white">{ORGANIZATION_CONFIG.name}</strong> es una institución sin fines de lucro constituida para garantizar a sus socios adherentes un ámbito de acompañamiento integral, asesoramiento legal y articulación médico-paciente para el uso terapéutico del cannabis y sus derivados.
             </p>
 
-            <p className="text-gray-300 leading-relaxed text-sm">
+            <p className="mt-3">
               Operamos en estricta conformidad con el marco regulatorio nacional y provincial, promoviendo el cultivo colectivo amparado en la ley, el control de calidad, el seguimiento de la respuesta clínica y el respeto irrestricto por los derechos del usuario de salud.
             </p>
+            </ExplanationCard>
 
             {/* List of Principles */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div className="flex items-start gap-3 bg-slate-950/50 p-3.5 rounded-xl border border-emerald-900/20">
-                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                <div>
-                  <h4 className="text-sm font-semibold text-white">Carácter No Comercial</h4>
-                  <p className="text-xs text-gray-400">No comercializamos ni comercializaremos cannabis ni derivados. La cuota financia el objeto social.</p>
-                </div>
-              </div>
+              <ExplanationCard heading="h4" title="Carácter No Comercial" brief="La cuota sostiene a la asociación." icon={<CheckCircle2 className="h-4 w-4" />}>
+                <p>No comercializamos ni comercializaremos cannabis ni derivados. La cuota financia el objeto social.</p>
+              </ExplanationCard>
 
-              <div className="flex items-start gap-3 bg-slate-950/50 p-3.5 rounded-xl border border-emerald-900/20">
-                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                <div>
-                  <h4 className="text-sm font-semibold text-white">Comisión Directiva</h4>
-                  <p className="text-xs text-gray-400">Órgano colegiado de gestión, responsable de la revisión y aprobación de las solicitudes de adhesión.</p>
-                </div>
-              </div>
+              <ExplanationCard heading="h4" title="Comisión Directiva" brief="Revisa las solicitudes de adhesión." icon={<CheckCircle2 className="h-4 w-4" />}>
+                <p>Órgano colegiado de gestión, responsable de la revisión y aprobación de las solicitudes de adhesión.</p>
+              </ExplanationCard>
 
-              <div className="flex items-start gap-3 bg-slate-950/50 p-3.5 rounded-xl border border-emerald-900/20">
-                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                <div>
-                  <h4 className="text-sm font-semibold text-white">Acompañamiento Médico</h4>
-                  <p className="text-xs text-gray-400">Articulación constante con profesionales de la salud capacitados en fitoterapéuticos y endocannabinología.</p>
-                </div>
-              </div>
+              <ExplanationCard heading="h4" title="Acompañamiento Médico" brief="Articulación con profesionales de la salud." icon={<CheckCircle2 className="h-4 w-4" />}>
+                <p>Articulación constante con profesionales de la salud capacitados en fitoterapéuticos y endocannabinología.</p>
+              </ExplanationCard>
 
-              <div className="flex items-start gap-3 bg-slate-950/50 p-3.5 rounded-xl border border-emerald-900/20">
-                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                <div>
-                  <h4 className="text-sm font-semibold text-white">Resguardo Legal</h4>
-                  <p className="text-xs text-gray-400">Protección y orientación legal permanente ante traslados o tenencia en territorio provincial y nacional.</p>
-                </div>
-              </div>
+              <ExplanationCard heading="h4" title="Resguardo Legal" brief="Orientación ante dudas legales." icon={<CheckCircle2 className="h-4 w-4" />}>
+                <p>Protección y orientación legal permanente ante traslados o tenencia en territorio provincial y nacional.</p>
+              </ExplanationCard>
             </div>
 
             {/* Legal Notice */}

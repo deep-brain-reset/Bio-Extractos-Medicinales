@@ -1,3 +1,4 @@
+import ExplanationCard from './ExplanationCard';
 import React, { useState } from 'react';
 import { 
   CreditCard, 
@@ -89,27 +90,32 @@ export default function SocialFee({
   const institutionalBenefits = [
     {
       title: "Información y Novedades Institucionales",
+      brief: "Boletines e informes de gestión.",
       description: "Acceso regular a boletines informativos sobre avances regulatorios, investigaciones científicas e informes de gestión de la Asociación Civil.",
       icon: Newspaper
     },
     {
       title: "Participación en Actividades Asociativas",
+      brief: "Asambleas, talleres y encuentros.",
       description: "Invitación a asambleas, seminarios, talleres de formación comunitaria y jornadas de debate de la entidad.",
       icon: Users
     },
     {
       title: "Orientación Administrativa",
+      brief: "Apoyo para entender la documentación.",
       description: "Acompañamiento en el cumplimiento de requisitos documentales e inscripción en el registro estatal oficial REPROCANN.",
       icon: Compass
     },
     {
       title: "Acompañamiento Comunitario",
+      brief: "Espacio para compartir experiencias.",
       description: "Integración a una red social de contención, intercambio de experiencias y apoyo solidario no comercial.",
       icon: MessageSquareHeart
     }
   ];
 
   // Visual 7-step sequence required by prompt
+  const flowTitles = ["Enviar la solicitud", "Evaluar la adhesión", "Registrar la aprobación", "Habilitar el pago", "Confirmar el pago", "Emitir el recibo", "Consultar o solicitar la baja"];
   const flowSequence = [
     { num: 1, text: "El solicitante envía su solicitud de admisión digital." },
     { num: 2, text: "La Comisión Directiva evalúa la documentación y aprueba la adhesión." },
@@ -137,7 +143,7 @@ export default function SocialFee({
             Cuota Social y Sostenimiento Asociativo
           </h2>
           <p className="text-gray-300 mt-3 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-            Información transparente e institucional sobre el aporte asociativo para el funcionamiento no lucrativo de la Asociación Civil Bio Extractos Medicinales.
+            Un aporte para sostener la asociación, no una compra.
           </p>
         </div>
 
@@ -159,16 +165,10 @@ export default function SocialFee({
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm text-gray-200 leading-relaxed">
-                El valor, periodicidad y modalidad de la cuota social pueden modificarse exclusivamente según los mecanismos institucionales correspondientes (resoluciones ordinarias de la Comisión Directiva y Asambleas de Socios conforme estatuto).
-              </p>
-
-              <div className="p-3.5 bg-slate-950/80 rounded-2xl border border-emerald-900/50 text-xs text-gray-300 space-y-1">
-                <span className="font-bold text-emerald-400 block">Principio de Transparencia Económica:</span>
-                <p>
-                  Los fondos recaudados se destinan íntegramente al alquiler de la sede, equipamiento técnico, asesoría jurídica especializada y programas educativos en la Provincia del Chubut.
-                </p>
-              </div>
+              <ExplanationCard heading="h3" title="Cómo se fija y a qué se destina" brief="El importe se define por los mecanismos de la asociación.">
+                <p>El valor, periodicidad y modalidad de la cuota social pueden modificarse exclusivamente según los mecanismos institucionales correspondientes (resoluciones ordinarias de la Comisión Directiva y Asambleas de Socios conforme estatuto).</p>
+                <p className="mt-2">Los fondos recaudados se destinan íntegramente al alquiler de la sede, equipamiento técnico, asesoría jurídica especializada y programas educativos en la Provincia del Chubut.</p>
+              </ExplanationCard>
             </div>
 
             {/* Quick Actions Panel */}
@@ -331,31 +331,13 @@ export default function SocialFee({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {institutionalBenefits.map((b, idx) => {
-              const IconComp = b.icon;
-              return (
-                <div 
-                  key={idx}
-                  className="bg-slate-900 border border-emerald-900/40 hover:border-emerald-600/60 rounded-2xl p-6 flex flex-col justify-between transition-all"
-                >
-                  <div>
-                    <div className="w-10 h-10 rounded-xl bg-emerald-950 border border-emerald-800 flex items-center justify-center text-emerald-400 mb-4">
-                      <IconComp className="w-5 h-5" />
-                    </div>
-                    <h4 className="text-sm font-bold text-white mb-2 leading-snug">
-                      {b.title}
-                    </h4>
-                    <p className="text-xs text-gray-300 leading-relaxed">
-                      {b.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-white/5 text-[11px] text-emerald-400 font-medium">
-                    Beneficio Social No Comercial
-                  </div>
-                </div>
-              );
-            })}
+            {institutionalBenefits.map(({ icon: Icon, title, brief, description }) => (
+              <React.Fragment key={title}>
+                <ExplanationCard heading="h4" title={title} brief={brief} icon={<Icon className="h-5 w-5" />}>
+                  <p>{description}</p>
+                </ExplanationCard>
+              </React.Fragment>
+            ))}
           </div>
 
           {/* Strict Warning Box about Medical Outcomes */}
@@ -380,26 +362,17 @@ export default function SocialFee({
               Circuito del Flujo Digital de Cuota Social
             </h3>
             <p className="text-xs sm:text-sm text-gray-400 mt-1">
-              Paso a paso desde la solicitud hasta la validación de webhook y emisión del recibo oficial.
+              De la solicitud de adhesión al recibo oficial.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {flowSequence.map((item) => (
-              <div 
-                key={item.num}
-                className="bg-slate-900/90 border border-emerald-900/40 rounded-2xl p-5 flex items-start gap-3.5"
-              >
-                <div className="w-8 h-8 rounded-xl bg-emerald-950 border border-emerald-700/80 flex items-center justify-center text-emerald-400 font-bold text-xs shrink-0">
-                  {item.num}
-                </div>
-                <div>
-                  <span className="text-[10px] font-mono uppercase text-emerald-400 block font-bold">PASO {item.num}</span>
-                  <p className="text-xs text-gray-200 leading-relaxed font-medium mt-0.5">
-                    {item.text}
-                  </p>
-                </div>
-              </div>
+            {flowSequence.map(({ num, text }) => (
+              <React.Fragment key={num}>
+                <ExplanationCard heading="h4" title={`${num} · ${flowTitles[num - 1]}`}>
+                  <p>{text}</p>
+                </ExplanationCard>
+              </React.Fragment>
             ))}
           </div>
         </div>
@@ -415,7 +388,7 @@ export default function SocialFee({
           </h3>
 
           <p className="text-xs sm:text-sm text-gray-300 max-w-xl mx-auto mb-6 leading-relaxed">
-            Si tu solicitud ya fue aprobada por la Comisión Directiva, podés ingresar tu Código de Seguimiento o DNI para simular o efectuar el pago mediante checkout alojado por Mercado Pago / Stripe con validación de webhook y emisión de recibo:
+            Solo para socios aprobados. Ingresá tu código de seguimiento o DNI.
           </p>
 
           <form onSubmit={handleTestCheckoutSearch} className="max-w-md mx-auto space-y-3 mb-4">

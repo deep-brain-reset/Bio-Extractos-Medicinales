@@ -80,7 +80,7 @@ export default function Hero({ onOpenApplicationModal, onOpenProcess, onOpenRepr
 
         {/* Subtitle */}
         <p className="max-w-3xl mx-auto text-base sm:text-lg text-gray-200 font-normal mb-8 leading-relaxed">
-          Facilitamos orientación legal e institucional, promovamos la investigación científica y brindamos contención asociativa a pacientes con indicación médica en el marco de la <strong className="text-white font-semibold">Ley Nacional 27.350</strong> y la <strong className="text-white font-semibold">Ley Provincial de Chubut 790/24</strong>.
+          Orientación legal e institucional, investigación y acompañamiento para pacientes con indicación médica.
         </p>
 
         {/* CTAs Requeridos */}
