@@ -1,10 +1,7 @@
-import React, { useEffect, useRef } from 'react';
-import { ArrowRight, ShieldAlert, FileCheck, Info, UserCheck, HelpCircle } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React from 'react';
+import { ShieldAlert, FileCheck, Info, UserCheck } from 'lucide-react';
 import { ORGANIZATION_CONFIG } from '../config/organization';
 
-gsap.registerPlugin(ScrollTrigger);
 
 interface HeroProps {
   onOpenApplicationModal: () => void;
@@ -13,60 +10,9 @@ interface HeroProps {
 }
 
 export default function Hero({ onOpenApplicationModal, onOpenProcess, onOpenReprocannGuide }: HeroProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.play().catch((err) => {
-        console.log("Autoplay check:", err);
-      });
-    }
-
-    const container = containerRef.current;
-    if (!container) return;
-
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: container,
-        start: "top top",
-        end: "+=100%",
-        scrub: 0.5,
-        pin: true,
-      }
-    });
-
-    tl.to(".hero-content", {
-      opacity: 0.85,
-      y: -15,
-      duration: 1,
-      ease: "power1.out"
-    });
-
-    return () => {
-      ScrollTrigger.getAll().forEach(t => t.kill());
-    };
-  }, []);
-
   return (
-    <section id="inicio" ref={containerRef} className="relative min-h-screen w-full bg-black overflow-hidden flex flex-col items-center justify-between pt-24 pb-8">
-      {/* Background Video Animation */}
-      <video
-        ref={videoRef}
-        src="https://res.cloudinary.com/dw4k14vmn/video/upload/v1785269449/VID-20260728-WA0082_sqfygz.mp4"
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-60"
-      />
-
-      {/* Dark Overlay Gradient for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/60 to-black/90 z-1 pointer-events-none" />
-
-      {/* Content Overlay */}
-      <div className="hero-content relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex-1 flex flex-col justify-center my-auto">
-        
+    <section id="presentacion" className="w-full bg-slate-950 px-4 py-16 text-center sm:py-24">
+      <div className="mx-auto max-w-5xl sm:px-6 lg:px-8">
         {/* Badge Institucional */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-medium mb-6 mx-auto backdrop-blur-md shadow-lg">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -129,12 +75,6 @@ export default function Hero({ onOpenApplicationModal, onOpenProcess, onOpenRepr
 
       </div>
 
-      {/* Scroll Indicator */}
-      <div className="relative z-10 text-emerald-400/80 animate-bounce mt-4">
-        <div className="w-[28px] h-[46px] rounded-full border-2 border-emerald-500/30 flex justify-center p-2 backdrop-blur-sm bg-black/30">
-          <div className="w-1 h-3 bg-emerald-400 rounded-full" />
-        </div>
-      </div>
     </section>
   );
 }

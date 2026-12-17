@@ -29,7 +29,6 @@ interface FAQItem {
 
 export default function FAQSection() {
   const [activeCategory, setActiveCategory] = useState<CategoryType>('all');
-  const [openIndex, setOpenIndex] = useState<string | null>(null);
 
   const faqs: FAQItem[] = [
     // --- TÓPICOS BUROCRÁTICOS Y ADMINISTRATIVOS ---
@@ -243,39 +242,33 @@ export default function FAQSection() {
 
               {/* Questions List */}
               <div className="space-y-3">
-                {burocraticFaqs.map((faq) => {
-                  const isOpen = openIndex === faq.id;
-                  return (
-                    <div 
+                {burocraticFaqs.map((faq) => (
+                    <details name="bioextractos-detalle"
                       key={faq.id}
-                      className="bg-slate-950/80 border border-sky-900/50 rounded-2xl overflow-hidden transition-all duration-200"
+                      className="explanation-card bg-slate-950/80 border border-sky-900/50 rounded-2xl overflow-hidden transition-all duration-200"
                     >
-                      <button
-                        onClick={() => setOpenIndex(isOpen ? null : faq.id)}
-                        className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-sky-300 transition-colors focus:outline-none"
+                      <summary
+                      className="w-full cursor-pointer text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-sky-300 transition-colors"
                       >
-                        <div className="space-y-1">
-                          <span className="text-[10px] font-mono font-bold text-sky-400 bg-sky-950 px-2.5 py-0.5 rounded-md border border-sky-800 inline-block">
-                            {faq.badge}
-                          </span>
-                          <span className="block">{faq.question}</span>
-                        </div>
-                        <ChevronDown className={`w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
-                      </button>
+                      <span className="space-y-1">
+                        <span className="text-[10px] font-mono font-bold text-sky-400 bg-sky-950 px-2.5 py-0.5 rounded-md border border-sky-800 inline-block">
+                          {faq.badge}
+                        </span>
+                        <span className="block">{faq.question}</span>
+                      </span>
+                      <ChevronDown aria-hidden="true" className="explanation-chevron w-5 h-5 text-sky-400 shrink-0" />
+                      </summary>
 
-                      {isOpen && (
-                        <div className="px-5 pb-5 pt-2 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-sky-900/30 bg-sky-950/20 space-y-2">
-                          <p>{faq.answer}</p>
-                          {faq.subtext && (
-                            <span className="text-[10px] text-sky-400 font-mono block pt-1 border-t border-white/5">
-                              📌 {faq.subtext}
-                            </span>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
+                      <div className="px-5 pb-5 pt-2 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-sky-900/30 bg-sky-950/20 space-y-2">
+                        <p>{faq.answer}</p>
+                        {faq.subtext && (
+                          <span className="text-[10px] text-sky-400 font-mono block pt-1 border-t border-white/5">
+                            📌 {faq.subtext}
+                          </span>
+                        )}
+                      </div>
+                    </details>
+                ))}
               </div>
 
               {/* SECTION END & TRANSITION BANNER 1 */}
@@ -322,39 +315,33 @@ export default function FAQSection() {
 
               {/* Questions List */}
               <div className="space-y-3">
-                {medicalFaqs.map((faq) => {
-                  const isOpen = openIndex === faq.id;
-                  return (
-                    <div 
+                {medicalFaqs.map((faq) => (
+                    <details name="bioextractos-detalle"
                       key={faq.id}
-                      className="bg-slate-950/80 border border-emerald-900/50 rounded-2xl overflow-hidden transition-all duration-200"
+                      className="explanation-card bg-slate-950/80 border border-emerald-900/50 rounded-2xl overflow-hidden transition-all duration-200"
                     >
-                      <button
-                        onClick={() => setOpenIndex(isOpen ? null : faq.id)}
-                        className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-emerald-300 transition-colors focus:outline-none"
+                      <summary
+                      className="w-full cursor-pointer text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-emerald-300 transition-colors"
                       >
-                        <div className="space-y-1">
-                          <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-950 px-2.5 py-0.5 rounded-md border border-emerald-800 inline-block">
-                            {faq.badge}
-                          </span>
-                          <span className="block">{faq.question}</span>
-                        </div>
-                        <ChevronDown className={`w-5 h-5 text-emerald-400 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
-                      </button>
+                      <span className="space-y-1">
+                        <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-950 px-2.5 py-0.5 rounded-md border border-emerald-800 inline-block">
+                          {faq.badge}
+                        </span>
+                        <span className="block">{faq.question}</span>
+                      </span>
+                      <ChevronDown aria-hidden="true" className="explanation-chevron w-5 h-5 text-emerald-400 shrink-0" />
+                      </summary>
 
-                      {isOpen && (
-                        <div className="px-5 pb-5 pt-2 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-emerald-900/30 bg-emerald-950/20 space-y-2">
-                          <p>{faq.answer}</p>
-                          {faq.subtext && (
-                            <span className="text-[10px] text-emerald-400 font-mono block pt-1 border-t border-white/5">
-                              📌 {faq.subtext}
-                            </span>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
+                      <div className="px-5 pb-5 pt-2 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-emerald-900/30 bg-emerald-950/20 space-y-2">
+                        <p>{faq.answer}</p>
+                        {faq.subtext && (
+                          <span className="text-[10px] text-emerald-400 font-mono block pt-1 border-t border-white/5">
+                            📌 {faq.subtext}
+                          </span>
+                        )}
+                      </div>
+                    </details>
+                ))}
               </div>
 
               {/* SECTION END & TRANSITION BANNER 2 */}
@@ -401,39 +388,33 @@ export default function FAQSection() {
 
               {/* Questions List */}
               <div className="space-y-3">
-                {legalFaqs.map((faq) => {
-                  const isOpen = openIndex === faq.id;
-                  return (
-                    <div 
+                {legalFaqs.map((faq) => (
+                    <details name="bioextractos-detalle"
                       key={faq.id}
-                      className="bg-slate-950/80 border border-amber-900/50 rounded-2xl overflow-hidden transition-all duration-200"
+                      className="explanation-card bg-slate-950/80 border border-amber-900/50 rounded-2xl overflow-hidden transition-all duration-200"
                     >
-                      <button
-                        onClick={() => setOpenIndex(isOpen ? null : faq.id)}
-                        className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-amber-300 transition-colors focus:outline-none"
+                      <summary
+                      className="w-full cursor-pointer text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-amber-300 transition-colors"
                       >
-                        <div className="space-y-1">
-                          <span className="text-[10px] font-mono font-bold text-amber-400 bg-amber-950 px-2.5 py-0.5 rounded-md border border-amber-800 inline-block">
-                            {faq.badge}
-                          </span>
-                          <span className="block">{faq.question}</span>
-                        </div>
-                        <ChevronDown className={`w-5 h-5 text-amber-400 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
-                      </button>
+                      <span className="space-y-1">
+                        <span className="text-[10px] font-mono font-bold text-amber-400 bg-amber-950 px-2.5 py-0.5 rounded-md border border-amber-800 inline-block">
+                          {faq.badge}
+                        </span>
+                        <span className="block">{faq.question}</span>
+                      </span>
+                      <ChevronDown aria-hidden="true" className="explanation-chevron w-5 h-5 text-amber-400 shrink-0" />
+                      </summary>
 
-                      {isOpen && (
-                        <div className="px-5 pb-5 pt-2 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-amber-900/30 bg-amber-950/20 space-y-2">
-                          <p>{faq.answer}</p>
-                          {faq.subtext && (
-                            <span className="text-[10px] text-amber-400 font-mono block pt-1 border-t border-white/5">
-                              📌 {faq.subtext}
-                            </span>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
+                      <div className="px-5 pb-5 pt-2 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-amber-900/30 bg-amber-950/20 space-y-2">
+                        <p>{faq.answer}</p>
+                        {faq.subtext && (
+                          <span className="text-[10px] text-amber-400 font-mono block pt-1 border-t border-white/5">
+                            📌 {faq.subtext}
+                          </span>
+                        )}
+                      </div>
+                    </details>
+                ))}
               </div>
 
               {/* SECTION END & TRANSITION BANNER 3 */}
@@ -473,39 +454,33 @@ export default function FAQSection() {
             </div>
 
             <div className="space-y-3">
-              {filteredFaqs.map((faq) => {
-                const isOpen = openIndex === faq.id;
-                return (
-                  <div 
+              {filteredFaqs.map((faq) => (
+                  <details name="bioextractos-detalle"
                     key={faq.id}
-                    className="bg-slate-950 border border-white/10 rounded-2xl overflow-hidden transition-all duration-200"
+                    className="explanation-card bg-slate-950 border border-white/10 rounded-2xl overflow-hidden transition-all duration-200"
                   >
-                    <button
-                      onClick={() => setOpenIndex(isOpen ? null : faq.id)}
-                      className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-emerald-400 transition-colors focus:outline-none"
+                    <summary
+                    className="w-full cursor-pointer text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-emerald-400 transition-colors"
                     >
-                      <div className="space-y-1">
-                        <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-950 px-2.5 py-0.5 rounded-md border border-emerald-800 inline-block">
-                          {faq.badge}
-                        </span>
-                        <span className="block">{faq.question}</span>
-                      </div>
-                      <ChevronDown className={`w-5 h-5 text-emerald-400 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
-                    </button>
+                    <span className="space-y-1">
+                      <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-950 px-2.5 py-0.5 rounded-md border border-emerald-800 inline-block">
+                        {faq.badge}
+                      </span>
+                      <span className="block">{faq.question}</span>
+                    </span>
+                    <ChevronDown aria-hidden="true" className="explanation-chevron w-5 h-5 text-emerald-400 shrink-0" />
+                    </summary>
 
-                    {isOpen && (
-                      <div className="px-5 pb-5 pt-2 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-white/5 bg-slate-900/50 space-y-2">
-                        <p>{faq.answer}</p>
-                        {faq.subtext && (
-                          <span className="text-[10px] text-emerald-400 font-mono block pt-1 border-t border-white/5">
-                            📌 {faq.subtext}
-                          </span>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+                    <div className="px-5 pb-5 pt-2 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-white/5 bg-slate-900/50 space-y-2">
+                      <p>{faq.answer}</p>
+                      {faq.subtext && (
+                        <span className="text-[10px] text-emerald-400 font-mono block pt-1 border-t border-white/5">
+                          📌 {faq.subtext}
+                        </span>
+                      )}
+                    </div>
+                  </details>
+              ))}
             </div>
           </div>
         )}
