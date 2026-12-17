@@ -11,3 +11,7 @@
 body {
   @apply bg-black text-white font-sans antialiased selection:bg-bio-green selection:text-white;
 }
+
+.explanation-card > summary { list-style: none; }
+.explanation-card > summary::-webkit-details-marker { display: none; }
+.explanation-card[open] > summary .explanation-chevron { transform: rotate(180deg); }

@@ -1,3 +1,4 @@
+import ExplanationCard from './ExplanationCard';
 import React from 'react';
 import { FileText, Shield, Award, Users, BookOpen, Lock, Download } from 'lucide-react';
 import { ORGANIZATION_CONFIG } from '../config/organization';
@@ -43,42 +44,24 @@ export default function Transparency() {
             Transparencia Institucional y Cumplimiento
           </h2>
           <p className="text-gray-400 mt-2 text-sm sm:text-base">
-            Garantizamos una gestión asociativa responsable, con rendición de cuentas, ética médica y contralor normativo.
+            Quién decide, quién controla y qué documentos podés consultar.
           </p>
         </div>
 
         {/* Governance Structure */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           
-          <div className="bg-slate-950 border border-emerald-900/40 p-6 rounded-3xl space-y-3">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-950 border border-emerald-800 flex items-center justify-center text-emerald-400">
-              <Users className="w-5 h-5" />
-            </div>
-            <h3 className="text-lg font-bold text-white">Asamblea General de Socios</h3>
-            <p className="text-xs text-gray-300 leading-relaxed">
-              Órgano soberano supremo de la Asociación Civil. Aprueba los balances anuales, el plan de trabajo institucional y la elección de autoridades.
-            </p>
-          </div>
+          <ExplanationCard title="Asamblea General de Socios" brief="Vota los balances y elige autoridades." icon={<Users className="h-5 w-5" />}>
+            <p>Órgano soberano supremo de la Asociación Civil. Aprueba los balances anuales, el plan de trabajo institucional y la elección de autoridades.</p>
+          </ExplanationCard>
 
-          <div className="bg-slate-950 border border-emerald-900/40 p-6 rounded-3xl space-y-3">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-950 border border-emerald-800 flex items-center justify-center text-emerald-400">
-              <Award className="w-5 h-5" />
-            </div>
-            <h3 className="text-lg font-bold text-white">Comisión Directiva</h3>
-            <p className="text-xs text-gray-300 leading-relaxed">
-              Órgano colegiado de administración ejecutiva. Trata y aprueba individualmente las solicitudes de admisión de los socios adherentes.
-            </p>
-          </div>
+          <ExplanationCard title="Comisión Directiva" brief="Administra y resuelve las admisiones." icon={<Award className="h-5 w-5" />}>
+            <p>Órgano colegiado de administración ejecutiva. Trata y aprueba individualmente las solicitudes de admisión de los socios adherentes.</p>
+          </ExplanationCard>
 
-          <div className="bg-slate-950 border border-emerald-900/40 p-6 rounded-3xl space-y-3">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-950 border border-emerald-800 flex items-center justify-center text-emerald-400">
-              <Shield className="w-5 h-5" />
-            </div>
-            <h3 className="text-lg font-bold text-white">Órgano de Fiscalización</h3>
-            <p className="text-xs text-gray-300 leading-relaxed">
-              Revisores de cuentas encargados de velar por la legalidad, el cumplimiento estatutario y la transparencia de las operaciones sociales.
-            </p>
-          </div>
+          <ExplanationCard title="Órgano de Fiscalización" brief="Revisa las cuentas y el cumplimiento." icon={<Shield className="h-5 w-5" />}>
+            <p>Revisores de cuentas encargados de velar por la legalidad, el cumplimiento estatutario y la transparencia de las operaciones sociales.</p>
+          </ExplanationCard>
 
         </div>
 
@@ -90,30 +73,13 @@ export default function Transparency() {
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {documents.map((doc, idx) => (
-              <div key={idx} className="bg-slate-900 border border-emerald-900/30 p-5 rounded-2xl flex flex-col justify-between space-y-3">
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950 px-2.5 py-0.5 rounded-md border border-emerald-800">
-                      {doc.type}
-                    </span>
-                    <span className="text-[11px] text-gray-400 font-mono">
-                      {doc.status}
-                    </span>
-                  </div>
-                  <h4 className="text-base font-bold text-white mb-1">
-                    {doc.title}
-                  </h4>
-                  <p className="text-xs text-gray-300 leading-relaxed">
-                    {doc.desc}
-                  </p>
-                </div>
-                
-                <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
-                  <span>Consulta disponible en Sede Institucional</span>
-                  <Lock className="w-3.5 h-3.5 text-emerald-400" />
-                </div>
-              </div>
+            {documents.map((doc) => (
+              <React.Fragment key={doc.title}>
+                <ExplanationCard heading="h4" title={doc.title} brief={doc.type} icon={<FileText className="h-5 w-5" />}>
+                  <p>{doc.desc}</p>
+                  <p className="mt-2 text-emerald-300">{doc.status} · Consulta disponible en sede institucional.</p>
+                </ExplanationCard>
+              </React.Fragment>
             ))}
           </div>
         </div>

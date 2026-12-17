@@ -30,7 +30,7 @@ export default function ContactSection() {
             Atención Institucional e Informes
           </h2>
           <p className="text-gray-400 mt-2 text-sm sm:text-base">
-            Estamos a tu disposición para orientarte sobre la adhesión asociativa y el marco normativo de salud.
+            Consultanos por la adhesión o por orientación institucional.
           </p>
         </div>
 

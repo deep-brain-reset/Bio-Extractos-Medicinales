@@ -29,7 +29,7 @@ interface FAQItem {
 
 export default function FAQSection() {
   const [activeCategory, setActiveCategory] = useState<CategoryType>('all');
-  const [openIndex, setOpenIndex] = useState<string | null>('bur-1');
+  const [openIndex, setOpenIndex] = useState<string | null>(null);
 
   const faqs: FAQItem[] = [
     // --- TÓPICOS BUROCRÁTICOS Y ADMINISTRATIVOS ---
